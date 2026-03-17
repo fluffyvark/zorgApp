@@ -93,7 +93,6 @@ class Administration {
                     break;
 
                 case PATIENTLIST:
-                    patientList.display();
                     System.out.println("List of all patients: ");
 
                     for(int i = 0; i < patients.length; i++)
