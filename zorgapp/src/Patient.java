@@ -68,7 +68,7 @@ class Patient {
         for(Medication m : medication) {
             if (m.getName().equalsIgnoreCase(name)) {
                 medication.remove(m);
-                System.out.println("Medication has been  removed");
+                System.out.println("Medication has been successfully removed");
                 return;
             }
         }
