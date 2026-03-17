@@ -79,15 +79,15 @@ class Administration {
 
                     boolean found = false;
 
-                    for(int i = 0; i < patients.length; i++) {
-                        if (patients[i].getID() == enterID) {
-                            currentPatient = patients[i];
+                    for (Patient patient : patients) {
+                        if (patient.getID() == enterID) {
+                            currentPatient = patient;
                             found = true;
                             System.out.println("patient selected:" + currentPatient.fullName());
                         }
                     }
 
-                    if (found == false) {
+                    if (!found) {
                         System.out.println("Patient not found.");
                     }
                     break;
@@ -95,12 +95,7 @@ class Administration {
                 case PATIENTLIST:
                     System.out.println("List of all patients: ");
 
-                    for(int i = 0; i < patients.length; i++)
-                        System.out.println(patients[i].getID() + " -- " + patients[i].fullName());
-                    break;
-
-                default:
-                    System.out.println("Please enter a *valid* digit");
+                    for (Patient patient : patients) System.out.println(patient.getID() + " -- " + patient.fullName());
                     break;
 
                 case ADDMEDICATION:
@@ -116,6 +111,10 @@ class Administration {
 
                     System.out.print("Medication added: ");
                     break;
+                default:
+                    System.out.println("Please enter a *valid* digit");
+                    break;
+
             }
         }
     }
