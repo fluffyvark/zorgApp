@@ -1,4 +1,3 @@
-import java.time.LocalDate;
 import java.util.Scanner;
 
 /**
@@ -17,7 +16,7 @@ class Administration {
     static final int ADDMEDICATION = 4;
 
     Patient currentPatient;             // The currently selected patient
-    Patient[] patients;
+    PatientList patientList;
     User currentUser;                   // the current user of the program.
 
     /**
@@ -26,24 +25,10 @@ class Administration {
 
    Administration(User user) {
         currentUser = user;
-
-        patients = new Patient[3];
-
-        patients[0] = new Patient(9001, "Van Puffelen", "Pierre", LocalDate.of(2000, 2, 29),
-                1.80, 80);
-
-        patients[1] = new Patient(9002, "Gerken", "Jeroen", LocalDate.of(2000, 2, 29),
-                1.80, 80);
-
-        patients[2] = new Patient(9003, "Andersom", "Frederik", LocalDate.of(2000, 2, 29),
-                1.80, 80);
-
-        currentPatient = patients[0];
-
+        patientList = new PatientList();
+        currentPatient = patientList.getCurrentPatient();
         System.out.format("Current user: [%d] %s\n", user.getUserID(), user.getUserName());
     }
-
-
 
     void menu() {
         var scanner = new Scanner(System.in);  // User input via this scanner.
@@ -77,14 +62,12 @@ class Administration {
                     System.out.print("Enter patient ID: ");
                     int enterID = scanner.nextInt();
 
-                    boolean found = false;
+                    boolean found;
 
-                    for (Patient patient : patients) {
-                        if (patient.getID() == enterID) {
-                            currentPatient = patient;
-                            found = true;
-                            System.out.println("patient selected:" + currentPatient.fullName());
-                        }
+                    found = patientList.selectById(enterID);
+                    if (found) {
+                        currentPatient = patientList.getCurrentPatient();
+                        System.out.println("patient selected: " + currentPatient.fullName());
                     }
 
                     if (!found) {
@@ -95,7 +78,8 @@ class Administration {
                 case PATIENTLIST:
                     System.out.println("List of all patients: ");
 
-                    for (Patient patient : patients) System.out.println(patient.getID() + " -- " + patient.fullName());
+                    for (Patient patient : patientList.getPatients())
+                        System.out.println(patient.getID() + " -- " + patient.fullName());
                     break;
 
                 case ADDMEDICATION:
@@ -111,6 +95,7 @@ class Administration {
 
                     System.out.print("Medication added: ");
                     break;
+
                 default:
                     System.out.println("Please enter a *valid* digit");
                     break;
