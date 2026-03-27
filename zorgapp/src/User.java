@@ -1,17 +1,21 @@
-class User {
-    String userName;
-    int userID;
+abstract class User {
+    private final int userID;
+    private final String userName;
 
-    public User(int id, String name) {
-        this.userID = id;
-        this.userName = name;
+    public User(int userID, String userName) {
+        this.userID = userID;
+        this.userName = userName;
     }
 
-    String getUserName() {
+    public int getUserID() {
+        return userID;
+    }
+
+    public String getUserName() {
         return userName;
     }
 
-    int getUserID() {
-        return userID;
-    }
+    public abstract String getRoleName();
+
+    public abstract boolean canAddMedication();
 }

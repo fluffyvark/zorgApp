@@ -49,8 +49,8 @@ class Patient {
         return age.getYears();
     }
 
-    public void addMedication(String name, String dosage) {
-        medication.add(new Medication(name, dosage));
+    public void addMedication(String name, String dosage, String notes) {
+        medication.add(new Medication(name, dosage, notes));
     }
 
     public void updateMedicationDosage(String name, String newDosage) {
@@ -65,13 +65,14 @@ class Patient {
     }
 
     public void removeMedication(String name) {
-        for(Medication m : medication) {
-            if (m.getName().equalsIgnoreCase(name)) {
-                medication.remove(m);
+        for(int i = 0; i < medication.size(); i++) {
+            if (medication.get(i).getName().equalsIgnoreCase(name)) {
+                medication.remove(i);
                 System.out.println("Medication has been successfully removed");
                 return;
             }
         }
+        System.out.println("medication not found");
     }
 
 
