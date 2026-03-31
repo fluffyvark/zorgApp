@@ -1,4 +1,4 @@
-import java.util.Currency;
+import java.util.List;
 import java.util.Scanner;
 
 class Administration {
@@ -9,6 +9,7 @@ class Administration {
     static final int PATIENTLIST = 4;
     static final int ADDMEDICATION = 5;
     static final int REMOVEMEDICATION = 6;
+    static final int ADDLUNGCAPACITY = 7;
 
     Patient currentPatient;             // The currently selected patient
     PatientList patientList;
@@ -32,12 +33,13 @@ class Administration {
 
 
             System.out.format("%d:  STOP\n", STOP);
-            System.out.format("%d:  Select another user\n");
+            System.out.format("%d:  Select another user\n", SELECTUSER);
             System.out.format("%d:  View patient data\n", VIEW);
             System.out.format("%d:  Enter patient ID\n", ENTERID);
             System.out.format("%d:  View patients list\n", PATIENTLIST);
             System.out.format("%d:  Add Medication\n", ADDMEDICATION);
             System.out.format("%d:  Remove Medication\n", REMOVEMEDICATION);
+            System.out.format("%d:  Add Lung Capacity\n", ADDLUNGCAPACITY);
 
             System.out.print("enter #choice: ");
             int choice = scanner.nextInt();
@@ -47,8 +49,9 @@ class Administration {
                     break;
 
                 case SELECTUSER:
-
-
+                    currentUser = UserSelectScreen.selectUser(scanner);
+                    System.out.format("Current user: [%d] %s\n",
+                            currentUser.getUserID(), currentUser.getUserName());
                     break;
 
                 case VIEW:
@@ -80,6 +83,7 @@ class Administration {
                     break;
 
                 case ADDMEDICATION:
+                    List<String> medicationOptions = Medication.getMedicationOptionsFor(currentUser);
                     if (!currentUser.canAddMedication()) {
                         System.out.println("You are not allowed to add medication.");
                         break;
@@ -87,8 +91,8 @@ class Administration {
                     scanner.nextLine();
 
                     System.out.println("Choose medication:");
-                    for (int i = 0; i < Medication.getMedicationOptions().size(); i++) {
-                        System.out.println((i + 1) + ": " + Medication.getMedicationOptions().get(i));
+                    for (int i = 0; i < Medication.medicationOptions().size(); i++) {
+                        System.out.println((i + 1) + ": " + Medication.medicationOptions().get(i));
                     }
 
                     int medicationChoice = scanner.nextInt();
@@ -99,7 +103,7 @@ class Administration {
                         System.out.print("Enter medication: ");
                         name = scanner.nextLine();
                     } else {
-                        name = Medication.getMedicationOptions().get(medicationChoice - 1);
+                        name = Medication.medicationOptions().get(medicationChoice - 1);
                     }
 
                     System.out.println("Choose dosage:");
@@ -125,6 +129,10 @@ class Administration {
                     break;
 
                 case REMOVEMEDICATION:
+                    if (!currentUser.canRemoveMedication()) {
+                        System.out.println("You are not allowed to remove medication!");
+                        break;
+                    }
                     scanner.nextLine();
 
                     System.out.print("Enter medication to remove: ");
@@ -132,6 +140,20 @@ class Administration {
 
                     currentPatient.removeMedication(medicationName);
                     break;
+
+                case ADDLUNGCAPACITY:
+                    if(!currentUser.canAddLungCapacity()) {
+                        System.out.println("You are not allowed to add lung capacity!");
+                        break;
+                    }
+
+                    System.out.print("Add lung capacity (In Liters):");
+                    double lungCapacity = scanner.nextDouble();
+
+                    currentPatient.addLungCapacity(lungCapacity);
+                    System.out.println("Lung capacity added!");
+                    break;
+
             }
         }
     }

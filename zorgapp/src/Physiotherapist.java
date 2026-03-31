@@ -4,12 +4,29 @@ class Physiotherapist extends User {
     }
 
     @Override
-    public String getRoleName() {
-        return "Physiotherapist";
-    }
+    public String getRoleName() { return "Physiotherapist"; }
 
     @Override
     public boolean canAddMedication() {
         return false;
+    }
+
+    public boolean canRemoveMedication() {
+        return false;
+    }
+
+    @Override
+    public boolean canAddLungCapacity() {
+        return true;
+    }
+
+    @Override
+    public boolean canSeeNonPainKillers() {
+        return false;
+    }
+
+    @Override
+    public boolean canSeePainKillers() {
+        return true;
     }
 }

@@ -12,4 +12,23 @@ class Pharmacist extends User {
     public boolean canAddMedication() {
         return true;
     }
+
+    public boolean canRemoveMedication() {
+        return false;
+    }
+
+    @Override
+    public boolean canAddLungCapacity() {
+        return false;
+    }
+
+    @Override
+    public boolean canSeeNonPainKillers() {
+        return true;
+    }
+
+    @Override
+    public boolean canSeePainKillers() {
+        return true;
+    }
 }

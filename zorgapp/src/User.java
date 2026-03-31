@@ -18,4 +18,12 @@ abstract class User {
     public abstract String getRoleName();
 
     public abstract boolean canAddMedication();
+
+    public abstract boolean canSeePainKillers();
+
+    public abstract boolean canSeeNonPainKillers();
+
+    public abstract boolean canRemoveMedication();
+
+    public abstract boolean canAddLungCapacity();
 }

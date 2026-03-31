@@ -6,15 +6,17 @@ public class Medication {
     private String dosage;
     private String notes;
 
-    private static final List<String> MEDICATION_OPTIONS = new ArrayList<>();
+    private static final List<String> NONPAINKILLER_OPTIONS = new ArrayList<>();
+    private static final List<String> PAINKILLER_OPTIONS = new ArrayList<>();
     private static final List<String> DOSAGE_OPTIONS = new ArrayList<>();
 
     static {
-        MEDICATION_OPTIONS.add("Paracetamol");
-        MEDICATION_OPTIONS.add("Ibuprofen");
-        MEDICATION_OPTIONS.add("oxicodon");
-        MEDICATION_OPTIONS.add("oxazepam");
-        MEDICATION_OPTIONS.add("Insert medication not in list");
+        PAINKILLER_OPTIONS.add("Paracetamol");  //painkiller
+        PAINKILLER_OPTIONS.add("Ibuprofen");    //painkiller
+        PAINKILLER_OPTIONS.add("oxicodon");     //painkiller
+
+        NONPAINKILLER_OPTIONS.add("oxazepam");
+        NONPAINKILLER_OPTIONS.add("Insert medication not in list");
 
         DOSAGE_OPTIONS.add("50mg");
         DOSAGE_OPTIONS.add("100mg");
@@ -41,8 +43,16 @@ public class Medication {
         this.notes = notes;
     }
 
-    public static List<String> getMedicationOptions() {
-        return MEDICATION_OPTIONS;
+    public static List<String> getMedicationOptionsFor(User user) {
+        List<String> visibleOptions = new ArrayList<>();
+        if (user.canSeePainKillers()) {
+            visibleOptions.addAll (PAINKILLER_OPTIONS);
+        }
+        if (user.canSeeNonPainKillers()) {
+            visibleOptions.addAll (NONPAINKILLER_OPTIONS);
+        }
+        visibleOptions.add("Insert medication not in list");
+        return visibleOptions;
     }
 
     public static List<String> getDosageOptions() {

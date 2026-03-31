@@ -16,6 +16,7 @@ class Patient {
    LocalDate dateOfBirth;
    double weight;
    double length;
+   double lungCapacity;
 
    private final List<Medication> medication = new ArrayList<>();
 
@@ -75,6 +76,11 @@ class Patient {
         System.out.println("medication not found");
     }
 
+    public void addLungCapacity(double lungCapacity) {
+        this.lungCapacity = lungCapacity;
+    }
+
+
 
     void viewData() {
         System.out.format("===== Patient id=%d ==============================\n", id);
@@ -83,6 +89,7 @@ class Patient {
         System.out.format("%-17s %s\n", "Date of birth:", dateOfBirth);
         System.out.format("%-17s %.2f\n", "Bmi:", getBMI());
         System.out.format("%-17s %s\n", "Age:", getAge());
+        System.out.format("%-17s %s\n", "Lung capacity:", lungCapacity + " Liters");
         System.out.format("%-17s %s\n", "Medication and Dosage:", medication);
     }
 

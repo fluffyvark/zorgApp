@@ -1,9 +1,7 @@
 import java.util.Scanner;
 
-class PatientSelectScreen {
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-
+class UserSelectScreen {
+    static User selectUser(Scanner scanner) {
         User[] users = {
                 new GeneralPractitioner(1, "Mart ElCamera (General Practitioner)"),
                 new GeneralPractitioner(2, "Gerkje Fries (General Practitioner)"),
@@ -20,7 +18,12 @@ class PatientSelectScreen {
         System.out.print("Choice: ");
         int choice = scanner.nextInt();
 
-        User selectedUser = users[choice - 1];
+        return users[choice - 1];
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        User selectedUser = selectUser(scanner);
         Administration administration = new Administration(selectedUser);
         administration.menu();
     }
