@@ -91,19 +91,39 @@ class Administration {
                     scanner.nextLine();
 
                     System.out.println("Choose medication:");
-                    for (int i = 0; i < Medication.medicationOptions().size(); i++) {
-                        System.out.println((i + 1) + ": " + Medication.medicationOptions().get(i));
+                    int optionNumber = 1;
+                    if (currentUser.canSeePainKillers()) {
+                        System.out.println("Pain killers:");
+                        for (String option : Medication.getPainkillerOptions()) {
+                            System.out.println(optionNumber + ": " + option);
+                            optionNumber++;
+                        }
                     }
+
+                    if (currentUser.canSeeNonPainKillers()) {
+                        System.out.println("Non-pain killers:");
+                        for (String option : Medication.getNonPainkillerOptions()) {
+                            System.out.println(optionNumber + ": " + option);
+                            optionNumber++;
+                        }
+                    }
+
+                    System.out.println(optionNumber + ": " + Medication.CUSTOM_MEDICATION_OPTION);
 
                     int medicationChoice = scanner.nextInt();
                     scanner.nextLine();
 
+                    if (medicationChoice < 1 || medicationChoice > medicationOptions.size()) {
+                        System.out.println("Invalid medication choice.");
+                        break;
+                    }
+
                     String name;
-                    if (medicationChoice == 5) {
+                    if (Medication.CUSTOM_MEDICATION_OPTION.equals(medicationOptions.get(medicationChoice - 1))) {
                         System.out.print("Enter medication: ");
                         name = scanner.nextLine();
                     } else {
-                        name = Medication.medicationOptions().get(medicationChoice - 1);
+                        name = medicationOptions.get(medicationChoice - 1);
                     }
 
                     System.out.println("Choose dosage:");

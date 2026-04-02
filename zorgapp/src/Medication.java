@@ -2,6 +2,8 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Medication {
+    public static final String CUSTOM_MEDICATION_OPTION = "Insert medication not in list";
+
     private final String name;
     private String dosage;
     private String notes;
@@ -16,7 +18,6 @@ public class Medication {
         PAINKILLER_OPTIONS.add("oxicodon");     //painkiller
 
         NONPAINKILLER_OPTIONS.add("oxazepam");
-        NONPAINKILLER_OPTIONS.add("Insert medication not in list");
 
         DOSAGE_OPTIONS.add("50mg");
         DOSAGE_OPTIONS.add("100mg");
@@ -51,8 +52,16 @@ public class Medication {
         if (user.canSeeNonPainKillers()) {
             visibleOptions.addAll (NONPAINKILLER_OPTIONS);
         }
-        visibleOptions.add("Insert medication not in list");
+        visibleOptions.add(CUSTOM_MEDICATION_OPTION);
         return visibleOptions;
+    }
+
+    public static List<String> getPainkillerOptions() {
+        return PAINKILLER_OPTIONS;
+    }
+
+    public static List<String> getNonPainkillerOptions() {
+        return NONPAINKILLER_OPTIONS;
     }
 
     public static List<String> getDosageOptions() {
